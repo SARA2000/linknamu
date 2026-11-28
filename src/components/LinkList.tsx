@@ -35,7 +35,7 @@ export function LinkList({ links }: LinkListProps) {
   };
 
   return (
-    <ul className="mt-8 flex flex-col gap-4">
+    <ul className="mt-[min(2rem,3dvh)] flex flex-col gap-[min(1rem,1.5dvh)] sm:mt-8 sm:gap-4">
       {links.map((link) => (
         <li key={link.id}>
           <LinkCard

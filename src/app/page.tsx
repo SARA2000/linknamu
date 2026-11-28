@@ -5,8 +5,8 @@ import { links, profile } from "@/data/profile";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pb-10 pt-6 sm:pt-10">
-      <div className="flex justify-end">
+    <main className="relative mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-4 pb-3 pt-3 sm:pb-10 sm:pt-10">
+      <div className="absolute right-4 top-3 z-10 sm:static sm:flex sm:justify-end">
         <ThemeToggle />
       </div>
 
@@ -15,7 +15,7 @@ export default function Home() {
         <LinkList links={links} />
       </div>
 
-      <footer className="mt-auto pt-10 text-center text-xs text-slate-400 dark:text-slate-500">
+      <footer className="mt-auto pt-3 text-center text-xs sm:pt-10 text-slate-400 dark:text-slate-500">
         🌳 링크나무
       </footer>
     </main>
