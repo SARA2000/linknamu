@@ -5,19 +5,16 @@ import type { LinkItem } from "@/data/profile";
 
 type LinkCardProps = {
   link: LinkItem;
-  /** undefined면 클릭 수를 표시하지 않습니다. */
-  count?: number;
-  onClick: () => void;
+  /** 이 링크의 클릭 수 (클릭 기록은 LinkList에서 data-link-id로 처리합니다) */
+  count: number;
 };
 
 const reverse = (text: string) => text.split("").reverse().join("");
 
-export function LinkCard({ link, count, onClick }: LinkCardProps) {
+export function LinkCard({ link, count }: LinkCardProps) {
   const isEmail = link.icon === "email" && link.emailParts;
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    onClick();
-
     if (isEmail && link.emailParts) {
       event.preventDefault();
       const address =
@@ -30,10 +27,11 @@ export function LinkCard({ link, count, onClick }: LinkCardProps) {
   return (
     <a
       href={isEmail ? "#" : link.href}
+      data-link-id={link.id}
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="glass glass-hover group col-span-full grid grid-cols-subgrid items-center rounded-[1.375rem] px-4 py-[min(0.75rem,1.2dvh)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 sm:px-5 sm:py-3"
+      className="glass glass-hover group col-span-full grid grid-cols-subgrid items-center rounded-[1.375rem] px-3 py-[min(0.75rem,1.2dvh)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 sm:px-5 sm:py-3"
     >
       {/*
         이모지 + 제목·설명 묶음. 목록 전체가 같은 가운데 칸을 쓰므로
@@ -57,15 +55,13 @@ export function LinkCard({ link, count, onClick }: LinkCardProps) {
         </span>
       </span>
 
-      <span className="col-start-5 flex items-center justify-end gap-1.5">
-        {count !== undefined && (
-          <span
-            className="rounded-full bg-white/50 px-2 py-0.5 text-xs tabular-nums text-cocoa dark:bg-white/[0.07] dark:text-cocoa-dark"
-            title="클릭 수"
-          >
-            {count.toLocaleString("ko-KR")}
-          </span>
-        )}
+      <span className="col-start-5 flex items-center justify-end gap-1">
+        <span
+          className="whitespace-nowrap text-[0.7rem] tabular-nums text-cocoa/70 sm:text-xs dark:text-cocoa-dark/70"
+          aria-label={`클릭 ${count}회`}
+        >
+          {count.toLocaleString("ko-KR")}회
+        </span>
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -74,7 +70,7 @@ export function LinkCard({ link, count, onClick }: LinkCardProps) {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-cocoa/40 transition duration-300 group-hover:translate-x-0.5 group-hover:text-cocoa dark:text-cocoa-dark/40 dark:group-hover:text-cocoa-dark"
+          className="h-3.5 w-3.5 shrink-0 text-cocoa/40 transition duration-300 group-hover:translate-x-0.5 group-hover:text-cocoa dark:text-cocoa-dark/40 dark:group-hover:text-cocoa-dark"
         >
           <path d="m9 18 6-6-6-6" />
         </svg>
