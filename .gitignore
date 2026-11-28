@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# 환경 변수 (절대 커밋하지 않음)
+.env*.local
