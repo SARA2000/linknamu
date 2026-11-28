@@ -34,10 +34,13 @@ export function LinkList({ links }: LinkListProps) {
     setCounts((prev) => (prev ? { ...prev, [id]: (prev[id] ?? 0) + 1 } : prev));
   };
 
+  // 모든 카드가 같은 칸(열)을 나눠 씁니다(subgrid).
+  // 가운데 칸은 "가장 긴 카드 내용" 폭으로 정해지고 양옆 칸은 같은 폭이라,
+  // 이모지와 링크명이 세로로 한 줄에 맞으면서 정확히 가운데에 옵니다.
   return (
-    <ul className="mt-[min(2rem,3dvh)] flex flex-col gap-[min(1rem,1.5dvh)] sm:mt-8 sm:gap-4">
+    <ul className="mt-[min(2rem,3dvh)] grid grid-cols-[1.25rem_1fr_minmax(0,max-content)_1fr_1.25rem] gap-x-2 gap-y-[min(0.875rem,1.8dvh)] sm:mt-9 sm:gap-y-[1.125rem]">
       {links.map((link) => (
-        <li key={link.id}>
+        <li key={link.id} className="col-span-full grid grid-cols-subgrid">
           <LinkCard
             link={link}
             count={counts ? counts[link.id] ?? 0 : undefined}

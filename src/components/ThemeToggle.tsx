@@ -25,7 +25,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? "밝은 화면으로 전환" : "어두운 화면으로 전환"}
       title={dark ? "밝은 화면" : "어두운 화면"}
-      className="grid h-10 w-10 place-items-center rounded-xl border border-white/80 bg-white/70 text-slate-600 backdrop-blur-md transition hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 dark:border-slate-700/70 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:text-sky-400"
+      className="glass glass-hover grid h-10 w-10 place-items-center rounded-full text-cocoa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 dark:text-cocoa-dark"
     >
       {/* 첫 렌더 전에는 아이콘을 비워 깜빡임을 막습니다. */}
       {dark === null ? null : dark ? (

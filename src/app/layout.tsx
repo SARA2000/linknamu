@@ -11,8 +11,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+    { media: "(prefers-color-scheme: light)", color: "#fdf1e4" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d1613" },
   ],
 };
 
@@ -34,11 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-screen bg-gradient-to-b from-slate-50 to-sky-100 bg-fixed font-sans text-slate-700 transition-colors dark:from-slate-950 dark:to-slate-900 dark:text-slate-300">
+      <body className="min-h-screen font-sans text-cocoa dark:text-cocoa-dark">
         {children}
       </body>
     </html>

@@ -8,6 +8,10 @@ export type LinkItem = {
   title: string;
   description: string;
   icon: LinkIcon;
+  /** 카드 왼쪽에 보이는 이모지 */
+  emoji: string;
+  /** 이모지 뒤 동그란 배경 색 (Tailwind 클래스, 밝은/어두운 화면) */
+  tint: string;
   /** 일반 링크 주소. email 타입은 아래 emailParts로 주소를 만듭니다. */
   href?: string;
   /**
@@ -29,6 +33,8 @@ export const links: LinkItem[] = [
     title: "Instagram",
     description: "@2027dreamofsara",
     icon: "instagram",
+    emoji: "📸",
+    tint: "bg-[#fde2d6] dark:bg-[#5a3326]",
     href: "https://www.instagram.com/2027dreamofsara/",
   },
   {
@@ -36,6 +42,8 @@ export const links: LinkItem[] = [
     title: "일상의 감각",
     description: "네이버 블로그",
     icon: "naver",
+    emoji: "🌿",
+    tint: "bg-[#e3eedb] dark:bg-[#2f3d29]",
     href: "https://blog.naver.com/note_of_sense",
   },
   {
@@ -43,6 +51,8 @@ export const links: LinkItem[] = [
     title: "BabyBull",
     description: "네이버 블로그",
     icon: "naver",
+    emoji: "🐂",
+    tint: "bg-[#f6e6cc] dark:bg-[#4a3a22]",
     href: "https://blog.naver.com/baby_bull",
   },
   {
@@ -50,6 +60,8 @@ export const links: LinkItem[] = [
     title: "꿈사라",
     description: "네이버 블로그",
     icon: "naver",
+    emoji: "🌙",
+    tint: "bg-[#e8e1f3] dark:bg-[#3a3150]",
     href: "https://blog.naver.com/review_of_day",
   },
   {
@@ -57,6 +69,8 @@ export const links: LinkItem[] = [
     title: "Email",
     description: "Gmail로 메일 보내기",
     icon: "email",
+    emoji: "💌",
+    tint: "bg-[#fbdde4] dark:bg-[#55303a]",
     emailParts: { user: "0002krap.aras", domain: "moc.liamg" },
   },
 ];

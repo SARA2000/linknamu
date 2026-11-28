@@ -2,7 +2,6 @@
 
 import type { MouseEvent } from "react";
 import type { LinkItem } from "@/data/profile";
-import { LinkIconView } from "./LinkIcon";
 
 type LinkCardProps = {
   link: LinkItem;
@@ -34,42 +33,52 @@ export function LinkCard({ link, count, onClick }: LinkCardProps) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="group flex items-center gap-4 rounded-2xl border border-white/80 bg-white/70 px-4 py-[min(0.875rem,1.3dvh)] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(14,165,233,0.35)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 dark:border-slate-700/70 dark:bg-slate-800/60 dark:shadow-none dark:hover:border-sky-800 dark:hover:bg-slate-800 sm:py-3.5"
+      className="glass glass-hover group col-span-full grid grid-cols-subgrid items-center rounded-[1.375rem] px-4 py-[min(0.75rem,1.2dvh)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 sm:px-5 sm:py-3"
     >
-      <span className="grid h-10 w-10 shrink-0 sm:h-11 sm:w-11 place-items-center rounded-xl bg-sky-50 text-sky-600 transition group-hover:bg-sky-500 group-hover:text-white dark:bg-slate-700/60 dark:text-sky-400 dark:group-hover:bg-sky-500 dark:group-hover:text-white">
-        <LinkIconView icon={link.icon} />
-      </span>
-
-      <span className="min-w-0 flex-1 text-left">
-        <span className="block truncate text-[0.95rem] font-semibold leading-5 text-slate-900 sm:text-base sm:leading-6 dark:text-white">
-          {link.title}
-        </span>
-        <span className="block truncate text-[0.8rem] leading-4 text-slate-500 sm:text-sm sm:leading-5 dark:text-slate-400">
-          {link.description}
-        </span>
-      </span>
-
-      {count !== undefined && (
+      {/*
+        이모지 + 제목·설명 묶음. 목록 전체가 같은 가운데 칸을 쓰므로
+        카드가 달라도 이모지와 링크명이 세로로 한 줄에 맞춰집니다.
+      */}
+      <span className="col-start-3 flex min-w-0 items-center gap-3">
         <span
-          className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-500 dark:bg-slate-700/60 dark:text-slate-400"
-          title="클릭 수"
+          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-[1.3rem] leading-none ring-1 ring-white/70 sm:h-11 sm:w-11 sm:text-[1.4rem] dark:ring-white/10 ${link.tint}`}
+          aria-hidden="true"
         >
-          {count.toLocaleString("ko-KR")}
+          {link.emoji}
         </span>
-      )}
 
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-sky-500 dark:text-slate-600"
-      >
-        <path d="m9 18 6-6-6-6" />
-      </svg>
+        <span className="min-w-0 text-left">
+          <span className="block truncate text-[0.95rem] font-semibold leading-5 tracking-[-0.01em] text-ink sm:text-base sm:leading-6 dark:text-ink-dark">
+            {link.title}
+          </span>
+          <span className="block truncate text-[0.8rem] leading-4 text-cocoa/80 sm:text-[0.85rem] sm:leading-5 dark:text-cocoa-dark/80">
+            {link.description}
+          </span>
+        </span>
+      </span>
+
+      <span className="col-start-5 flex items-center justify-end gap-1.5">
+        {count !== undefined && (
+          <span
+            className="rounded-full bg-white/50 px-2 py-0.5 text-xs tabular-nums text-cocoa dark:bg-white/[0.07] dark:text-cocoa-dark"
+            title="클릭 수"
+          >
+            {count.toLocaleString("ko-KR")}
+          </span>
+        )}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-4 w-4 shrink-0 text-cocoa/40 transition duration-300 group-hover:translate-x-0.5 group-hover:text-cocoa dark:text-cocoa-dark/40 dark:group-hover:text-cocoa-dark"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
     </a>
   );
 }
